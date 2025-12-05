@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin prenotazioni Brescia</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #fdf2f8 0, #eff6ff 32%, #ecfeff 60%, #f9fafb 100%);
+      padding: 24px 16px 40px;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      color: #111827;
+    }
+
+    .app {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: 0.03em;
+      color: #0f172a;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #c4b5fd;
+      background: linear-gradient(135deg, #f9fafb, #ede9fe);
+      color: #4c1d95;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(148, 163, 184, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-soft.secondary {
+      border-color: #bfdbfe;
+      background: linear-gradient(135deg, #f9fafb, #e0f2fe);
+      color: #1d4ed8;
+    }
+
+    .btn-soft:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(148, 163, 184, 0.7);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 18px;
+      padding: 16px 18px 18px;
+      box-shadow:
+        0 18px 40px rgba(148, 163, 184, 0.55),
+        0 0 0 1px rgba(209, 213, 219, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .card p {
+      margin: 0 0 10px 0;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      color: #111827;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 90px;
+      margin-bottom: 10px;
+      padding: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      resize: vertical;
+    }
+
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      padding: 8px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: #6b7280;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    #status.error { color: #b91c1c; }
+    #status.ok { color: #15803d; }
+
+    .table-wrapper {
+      max-height: 360px;
+      overflow: auto;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.85rem;
+      color: #111827;
+    }
+
+    th, td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      font-weight: 600;
+      background: linear-gradient(to right, #ede9fe, #e0f2fe);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .color-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-input {
+      width: 32px;
+      height: 24px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .badge-preview {
+      min-width: 60px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      text-align: center;
+      background: #ffffff;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="title-block">
+        <h1>Area amministratore</h1>
+        <p>Struttura del tabellone e colori per prenotazioni Brescia</p>
+      </div>
+      <div class="actions">
+        <a href="tabellone.html" class="btn-soft secondary">Vai al tabellone</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Configurazione prenotazioni</h2>
+      <p class="hint">Un elemento per riga. Dopo il salvataggio tabellone e pagina prenotazioni usano i nuovi dati. Le prenotazioni fuori schema vengono eliminate.</p>
+
+      <div class="grid">
+        <div>
+          <label for="students">Elenco studenti</label>
+          <textarea id="students"></textarea>
+        </div>
+
+        <div>
+          <label for="days">Giorni</label>
+          <textarea id="days"></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <label for="slots">Orari</label>
+        <textarea id="slots"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-soft" id="saveConfigBtn">Salva configurazione</button>
+      </div>
+    </section>
+
+      <section class="grid">
+      <section class="card">
+        <h2>Colori righe per giorno della settimana</h2>
+        <p class="hint">Imposta il colore di sfondo per Lunedì, Martedì, Mercoledì, Giovedì, Venerdì e Sabato.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Giorno della settimana</th>
+                <th>Colore riga</th>
+              </tr>
+            </thead>
+            <tbody id="days-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Colori studenti</h2>
+        <p class="hint">Ogni studente può avere un colore dedicato, visibile nel tabellone e nella pagina prenotazioni.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Studente</th>
+                <th>Colore</th>
+              </tr>
+            </thead>
+            <tbody id="students-body"></tbody>
+          </table>
+        </div>
+
+        <!-- pulsante e stato legati chiaramente ai colori -->
+        <div class="btn-row">
+          <span id="status"></span>
+          <button type="button" class="btn-soft" id="saveColorsBtn">Salva colori</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="card">
+      <h2>Password area amministratore</h2>
+      <p class="hint">Imposta o modifica la password per accedere a questa pagina dal link nascosto nella pagina prenotazioni. La password iniziale è 1234.</p>
+      <label for="adminPassword">Nuova password</label>
+      <input type="password" id="adminPassword" autocomplete="new-password" />
+      <div class="btn-row">
+        <button type="button" class="btn-soft" id="savePasswordBtn">Salva password admin</button>
+      </div>
+    </section>
+
+
+    
+  </div>
+
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
